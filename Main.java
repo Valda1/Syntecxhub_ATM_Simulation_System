@@ -17,8 +17,20 @@ public class Main {
             System.out.println("You entered incorrect PIN! Try again!");
         }
 
+        if(mySession != null && mySession.isLoggedIn()){
+            displayMenu();
+        }
+
 
         
+    }
+
+    public static void displayMenu(){
+        System.out.println("\nPress");
+        System.out.println("\t 1 - Check your balance");
+        System.out.println("\t 2 - Withdraw");
+        System.out.println("\t 3 - Deposit");
+        System.out.println("\t 4 - Logout");
     }
     
 }
