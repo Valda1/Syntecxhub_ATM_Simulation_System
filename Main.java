@@ -21,7 +21,24 @@ public class Main {
             displayMenu();
         }
 
+        int choice = scanner.nextInt();
 
+        switch(choice){
+            case 1:
+                myAccount.checkBalance();
+                break;
+            case 2:
+                //myAccount.withdraw();
+                break;
+            case 3:
+                //myAccount.deposit();
+                break;
+            case 4:
+                mySession.logOut();
+                break;
+            default:
+                System.out.println("Invalid input! Press 1, 2, 3 or 4.");
+        }
         
     }
 
