@@ -10,9 +10,9 @@ public class Main {
 
         int PIN = scanner.nextInt();
 
-        if(PIN == myAccount.getAccountID()){
-            mySession.isLoggedIn();
-            System.out.println("Welcome " + myAccount.getFullName());
+        if(PIN == myAccount.getPIN()){
+            mySession.logIn();
+            System.out.println("Welcome " + myAccount.getFullName() + "!");
         }else{
             System.out.println("You entered incorrect PIN! Try again!");
         }
