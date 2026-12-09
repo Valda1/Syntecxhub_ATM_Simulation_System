@@ -19,8 +19,12 @@ public class Account {
         return fullName;
     }
 
-    public void checkBalance(){
+    public double getBalance(){
+        return balance;
+    }
 
+    public void checkBalance(){
+        System.out.println("Your balance: " + getBalance());
     }
     
 }
