@@ -4,7 +4,7 @@ public class Session {
 
     public Session(int accountID){
         this.accountID = accountID;
-        this.loggedIn = true;
+        this.loggedIn = false;
     }
 
     public int getAccountID(){
@@ -17,6 +17,10 @@ public class Session {
 
     public void logOut(){
         loggedIn = false;
+    }
+
+    public void logIn(){
+        loggedIn = true;
     }
     
 }
