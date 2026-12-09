@@ -11,8 +11,8 @@ public class Account {
         this.balance = balance;
     }
 
-    public int getAccountID(){
-        return accountID;
+    public int getPIN(){
+        return PIN;
     }
 
     public String getFullName(){
