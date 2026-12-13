@@ -61,7 +61,7 @@ public class Account {
 
     }
 
-    public void deposit(){
+    /*public void deposit(){
         System.out.println("Enter the account to which you would like to deposit (8 digits):");
         String account;
 
@@ -89,9 +89,34 @@ public class Account {
                 System.out.println("Invalid account number! Enter exactly 8 digits.");
             }
         }
+    }*/
 
+    public void deposit(){
+    double amount;
 
+    while(true){
+        System.out.println("Enter the amount you want to deposit:");
 
+        if(scanner.hasNextDouble()){
+            amount = scanner.nextDouble();
+
+            if(amount <= 0){
+                System.out.println("Amount must be greater than 0.");
+            }else{
+                double updatedBalance = getBalance() + amount;
+                this.balance = updatedBalance;
+
+                System.out.println("You have deposited: " + amount + " EUR.");
+                System.out.println("Your current balance: " + updatedBalance + " EUR.");
+
+                break;
+            }
+
+        }else{
+            System.out.println("Invalid input! Please enter a valid amount.");
+            scanner.next();
+        }
     }
+}
     
 }
