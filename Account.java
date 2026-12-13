@@ -33,18 +33,30 @@ public class Account {
 
     public void withdraw(){
         System.out.println("Enter the amount you want to withdraw:");
-        double amount = scanner.nextDouble();
+        double amount;
 
-        while(amount > getBalance()){
-            System.out.println("The amount if bigger than your balance. Choose another amount.");
-            amount = scanner.nextDouble();
-        }
+        while(true){
+            if(scanner.hasNextDouble()){
+                amount = scanner.nextDouble();
 
-        if(amount <= getBalance()){
-            double updatedBalance = getBalance() - amount;
-            this.balance = updatedBalance;
-            System.out.println("You have withdrawed: " + amount + " EUR.");
-            System.out.println("Your current balance: " + updatedBalance + " EUR.");
+                if(amount <= 0){
+                    System.out.println("Amount must be bigger than 0.");
+                }else if(amount > getBalance()){
+                    System.out.println("The amount if bigger than your balance. Choose another amount.");
+                }else{
+                    double updatedBalance = getBalance() - amount;
+                    this.balance = updatedBalance;
+
+                    System.out.println("You have withdrawn: " + amount + " EUR.");
+                    System.out.println("Your current balance: " + updatedBalance + " EUR.");
+
+                    break;
+                }
+
+            }else{
+                System.out.println("Invalid input! Please enter valid amount: ");
+                scanner.next(); //Consume invalid input
+            }
         }
 
     }
