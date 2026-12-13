@@ -8,20 +8,31 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Please enter your PIN code: ");
 
-        int PIN = scanner.nextInt();
+        int PIN;
 
-        if(PIN == myAccount.getPIN()){
-            mySession.logIn();
-            System.out.println("Welcome " + myAccount.getFullName() + "!");
-        }else{
-            System.out.println("You entered incorrect PIN! Try again!");
+        while(true){
+            if(scanner.hasNextInt()){
+                PIN = scanner.nextInt();
+
+                if(PIN == myAccount.getPIN()){
+                    mySession.logIn();
+                    System.out.println("Welcome " + myAccount.getFullName() + "!");
+                    break;
+                }else{
+                    System.out.println("You entered incorrect PIN! Try again!");
+                }
+                
+            }else{
+                System.out.println("You entered incorrect PIN! Try again!");
+                scanner.next(); //Consume invalid input
+            }
+
         }
 
         if(mySession != null && mySession.isLoggedIn()){
-            displayMenu();
+                    displayMenu();
         }
 
-        //int choice = scanner.nextInt();
         int choice;
 
         while(true){
@@ -47,7 +58,7 @@ public class Main {
                 myAccount.withdraw();
                 break;
             case 3:
-                //myAccount.deposit();
+                myAccount.deposit();
                 break;
             case 4:
                 mySession.logOut();
