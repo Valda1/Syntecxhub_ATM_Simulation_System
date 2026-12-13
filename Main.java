@@ -35,38 +35,45 @@ public class Main {
 
         int choice;
 
-        while(true){
-            if(scanner.hasNextInt()){
-                choice = scanner.nextInt();
+        while(mySession.isLoggedIn()){
 
-                if(choice >= 1 && choice <= 4){
-                    break;
+            displayMenu();
+
+            while(true){
+                if(scanner.hasNextInt()){
+                    choice = scanner.nextInt();
+
+                    if(choice >= 1 && choice <= 5){
+                        break;
+                    }else{
+                        System.out.println("Invalid input! Press 1, 2, 3, 4 or 5.");
+                    }
                 }else{
-                    System.out.println("Invalid input! Press 1, 2, 3 or 4.");
+                    System.out.println("Invalid input! Press 1, 2, 3, 4 or 5.");
+                    scanner.next(); //Consume invalid input
                 }
-            }else{
-                System.out.println("Invalid input! Press 1, 2, 3 or 4.");
-                scanner.next(); //Consume invalid input
             }
-        }
 
-        switch(choice){
-            case 1:
-                myAccount.checkBalance();
-                break;
-            case 2:
-                myAccount.withdraw();
-                break;
-            case 3:
-                myAccount.deposit();
-                break;
-            case 4:
-                myAccount.transfer();
-                break;
-            case 5:
-                mySession.logOut();
-            default:
-                System.out.println("Invalid input! Press 1, 2, 3, 4 or 5.");
+            switch(choice){
+                case 1:
+                    myAccount.checkBalance();
+                    break;
+                case 2:
+                    myAccount.withdraw();
+                    break;
+                case 3:
+                    myAccount.deposit();
+                    break;
+                case 4:
+                    myAccount.transfer();
+                    break;
+                case 5:
+                    mySession.logOut();
+                    System.out.println("Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid input! Press 1, 2, 3, 4 or 5.");
+            }
         }
         
     }
@@ -79,5 +86,5 @@ public class Main {
         System.out.println("\t 4 - Transfer");
         System.out.println("\t 5 - Logout");
     }
-    
+
 }
