@@ -21,7 +21,7 @@ public class Main {
                 }else{
                     System.out.println("You entered incorrect PIN! Try again!");
                 }
-                
+
             }else{
                 System.out.println("You entered incorrect PIN! Try again!");
                 scanner.next(); //Consume invalid input
@@ -61,10 +61,12 @@ public class Main {
                 myAccount.deposit();
                 break;
             case 4:
-                mySession.logOut();
+                myAccount.transfer();
                 break;
+            case 5:
+                mySession.logOut();
             default:
-                System.out.println("Invalid input! Press 1, 2, 3 or 4.");
+                System.out.println("Invalid input! Press 1, 2, 3, 4 or 5.");
         }
         
     }
@@ -74,7 +76,8 @@ public class Main {
         System.out.println("\t 1 - Check your balance");
         System.out.println("\t 2 - Withdraw");
         System.out.println("\t 3 - Deposit");
-        System.out.println("\t 4 - Logout");
+        System.out.println("\t 4 - Transfer");
+        System.out.println("\t 5 - Logout");
     }
     
 }
