@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Account {
     private int accountID;
     private int PIN;
@@ -25,6 +27,25 @@ public class Account {
 
     public void checkBalance(){
         System.out.println("Your balance: " + getBalance());
+    }
+
+    public void withdraw(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter the amount to want to withdraw:");
+        double amount = scanner.nextDouble();
+
+        while(amount > getBalance()){
+            System.out.println("The amount if bigger than your balance. Choose another amount.");
+            amount = scanner.nextDouble();
+        }
+
+        if(amount <= getBalance()){
+            double updatedBalance = getBalance() - amount;
+            this.balance = updatedBalance;
+            System.out.println("You have withdrawed: " + amount + " EUR.");
+            System.out.println("Your current balance: " + updatedBalance + " EUR.");
+        }
+
     }
     
 }
