@@ -69,21 +69,6 @@ public class Account {
             account = scanner.next();
 
             if(account.matches("\\d{8}")){
-                //System.out.println("Enter the amount you want to transfer:");
-                //double amount = scanner.nextDouble();
-
-                /*while(amount > getBalance()){
-                    System.out.println("The amount if bigger than your balance. Choose another amount.");
-                    amount = scanner.nextDouble();
-                }
-
-                if(amount <= getBalance()){
-                    double updatedBalance = getBalance() - amount;
-                    this.balance = updatedBalance;
-                    System.out.println("You have transfered: " + amount + " EUR.");
-                    System.out.println("Your current balance: " + updatedBalance + " EUR.");
-                }*/
-
                 break;
             }else{
                 System.out.println("Invalid account number! Enter exactly 8 digits.");
