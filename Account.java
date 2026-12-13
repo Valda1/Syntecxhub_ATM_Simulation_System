@@ -61,18 +61,18 @@ public class Account {
 
     }
 
-    /*public void deposit(){
-        System.out.println("Enter the account to which you would like to deposit (8 digits):");
+    public void transfer(){
+        System.out.println("Enter the account to which you would like to transfer money (8 digits):");
         String account;
 
         while(true){
             account = scanner.next();
 
             if(account.matches("\\d{8}")){
-                System.out.println("Enter the amount you want to deposit:");
-                double amount = scanner.nextDouble();
+                //System.out.println("Enter the amount you want to transfer:");
+                //double amount = scanner.nextDouble();
 
-                while(amount > getBalance()){
+                /*while(amount > getBalance()){
                     System.out.println("The amount if bigger than your balance. Choose another amount.");
                     amount = scanner.nextDouble();
                 }
@@ -80,16 +80,44 @@ public class Account {
                 if(amount <= getBalance()){
                     double updatedBalance = getBalance() - amount;
                     this.balance = updatedBalance;
-                    System.out.println("You have deposited: " + amount + " EUR.");
+                    System.out.println("You have transfered: " + amount + " EUR.");
                     System.out.println("Your current balance: " + updatedBalance + " EUR.");
-                }
+                }*/
 
                 break;
             }else{
                 System.out.println("Invalid account number! Enter exactly 8 digits.");
             }
         }
-    }*/
+
+        double amount;
+
+        while(true){
+            System.out.println("Enter the amount you want to transfer:");
+
+            if(scanner.hasNextDouble()){
+                amount = scanner.nextDouble();
+
+                if(amount <= 0){
+                    System.out.println("Amount must be greater than 0.");
+                }else if(amount > getBalance()){
+                    System.out.println("The amount if bigger than your balance. Choose another amount.");
+                }else{
+                    double updatedBalance = getBalance() - amount;
+                    this.balance = updatedBalance;
+
+                    System.out.println("You have transferred: " + amount + " EUR.");
+                    System.out.println("Your current balance: " + updatedBalance + " EUR.");
+                
+                    break;
+            
+                }
+            }else{
+                System.out.println("Invalid input! Please enter a valid amount.");
+                scanner.next();
+            }
+        }
+    }
 
     public void deposit(){
     double amount;
